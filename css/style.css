@@ -1,0 +1,519 @@
+/* ============================================
+   VPagio Moda - Estilos Personalizados
+   Tons de Rosa
+   ============================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- Variáveis de Cores --- */
+:root {
+    --rosa-escuro: #c2185b;
+    --rosa-medio: #e91e63;
+    --rosa-claro: #f8bbd0;
+    --rosa-bg: #fef5f8;
+    --rosa-hover: #ad1457;
+    --rosa-light-bg: #fce4ec;
+    --whatsapp: #25d366;
+    --whatsapp-hover: #1da851;
+    --branco: #ffffff;
+    --texto: #333333;
+    --texto-claro: #6c757d;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto);
+    background-color: var(--rosa-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--rosa-escuro);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--rosa-hover);
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+}
+
+.navbar-scrolled {
+    box-shadow: 0 2px 20px rgba(194, 24, 91, 0.1);
+    padding: 0.5rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--rosa-escuro) !important;
+}
+
+.navbar-brand span {
+    color: var(--rosa-medio);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--texto) !important;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--rosa-escuro) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--rosa-escuro);
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+}
+
+.cart-icon-wrapper {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--rosa-escuro);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(135deg, var(--rosa-escuro) 0%, var(--rosa-medio) 50%, #f06292 100%);
+    color: white;
+    padding: 5rem 0 4rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.05);
+    transform: rotate(15deg);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.hero .btn {
+    background-color: white;
+    color: var(--rosa-escuro);
+    border: none;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.hero .btn:hover {
+    background-color: var(--rosa-light-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Seção Título --- */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--rosa-escuro);
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rosa-escuro), var(--rosa-medio));
+    border-radius: 3px;
+}
+
+/* --- Produto Card --- */
+.produto-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.produto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(194, 24, 91, 0.15) !important;
+}
+
+.produto-img-container {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+}
+
+.produto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.produto-card:hover .produto-img {
+    transform: scale(1.05);
+}
+
+.produto-nome {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--texto);
+    min-height: 2.7em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.produto-preco {
+    color: var(--rosa-escuro);
+    font-size: 1.1rem;
+}
+
+/* --- Produto Detalhe --- */
+.produto-detalhe-img {
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.produto-thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    opacity: 0.6;
+}
+
+.produto-thumb:hover,
+.produto-thumb.active {
+    border-color: var(--rosa-escuro);
+    opacity: 1;
+}
+
+/* --- Carrinho --- */
+.carrinho-item {
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.carrinho-item:hover {
+    box-shadow: 0 5px 15px rgba(194, 24, 91, 0.1) !important;
+}
+
+/* --- Botões --- */
+.btn-rosa {
+    background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-medio));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-rosa:hover {
+    background: linear-gradient(135deg, var(--rosa-hover), var(--rosa-escuro));
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(194, 24, 91, 0.3);
+}
+
+.btn-outline-rosa {
+    color: var(--rosa-escuro);
+    border-color: var(--rosa-escuro);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-outline-rosa:hover,
+.btn-check:checked + .btn-outline-rosa {
+    background-color: var(--rosa-escuro);
+    border-color: var(--rosa-escuro);
+    color: white;
+}
+
+.btn-whatsapp {
+    background-color: var(--whatsapp);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--whatsapp-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* --- Badges --- */
+.bg-rosa {
+    background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-medio)) !important;
+}
+
+.bg-rosa-light {
+    background-color: var(--rosa-light-bg) !important;
+}
+
+.text-rosa {
+    color: var(--rosa-escuro) !important;
+}
+
+.border-rosa {
+    border-color: var(--rosa-claro) !important;
+}
+
+/* --- Toast --- */
+.toast.bg-rosa {
+    background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-medio)) !important;
+}
+
+/* --- Input Group Carrinho --- */
+.input-group .btn-outline-rosa {
+    border-radius: 4px;
+}
+
+.input-group .input-group-text.border-rosa {
+    border-color: var(--rosa-claro) !important;
+}
+
+/* --- Footer --- */
+.footer {
+    background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+    color: #cccccc;
+    padding: 3rem 0 1rem;
+    margin-top: 3rem;
+}
+
+.footer h5 {
+    color: var(--rosa-claro);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 1rem;
+}
+
+.footer a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: var(--rosa-claro);
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white !important;
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 2rem 0 1rem;
+}
+
+/* --- Breadcrumb --- */
+.breadcrumb-item a {
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--texto-claro);
+}
+
+/* --- WhatsApp Float Button --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--whatsapp);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+    color: white;
+}
+
+/* --- Carousel --- */
+.carousel-indicators [data-bs-target] {
+    background-color: var(--rosa-escuro);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(194, 24, 91, 0.5);
+    border-radius: 50%;
+    padding: 15px;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 3rem 0 2.5rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .produto-detalhe-img {
+        height: 350px;
+    }
+
+    .produto-thumb {
+        width: 55px;
+        height: 55px;
+    }
+
+    .produto-nome {
+        font-size: 0.8rem;
+    }
+
+    .produto-preco {
+        font-size: 0.95rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .produto-card .card-body {
+        padding: 0.5rem;
+    }
+
+    .produto-nome {
+        font-size: 0.75rem;
+        min-height: 2.3em;
+    }
+
+    .produto-preco {
+        font-size: 0.85rem;
+    }
+}
+
+/* --- Animações --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.produto-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.produto-card:nth-child(1) { animation-delay: 0.05s; }
+.produto-card:nth-child(2) { animation-delay: 0.1s; }
+.produto-card:nth-child(3) { animation-delay: 0.15s; }
+.produto-card:nth-child(4) { animation-delay: 0.2s; }
+.produto-card:nth-child(5) { animation-delay: 0.25s; }
+.produto-card:nth-child(6) { animation-delay: 0.3s; }
+.produto-card:nth-child(7) { animation-delay: 0.35s; }
+.produto-card:nth-child(8) { animation-delay: 0.4s; }
+.produto-card:nth-child(9) { animation-delay: 0.45s; }
+.produto-card:nth-child(10) { animation-delay: 0.5s; }
